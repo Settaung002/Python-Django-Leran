@@ -4,6 +4,7 @@ from django.db.models import Q
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.contrib.auth import login, authenticate, logout
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -105,7 +106,7 @@ def post_details(request, pk):
     }
     return render(request, "post_details.html", context)
 
-
+@login_required(login_url="login")
 def category_create(request):
     if request.method == "GET":
         return render(request, "category_create.html")

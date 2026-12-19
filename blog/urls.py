@@ -16,7 +16,7 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import path,include
 from app import views
 from django.conf.urls.static import static
 from django.conf import settings
@@ -25,6 +25,9 @@ urlpatterns = (
     [
         path("admin/", admin.site.urls),
         path("", views.index, name="home"),
+        #PWA
+        path("",include("pwa.urls")),
+
         path("post/list/", views.post_list, name="post_list"),
         path("post/create/", views.post_create, name="post_create"),
         path("post/update/<uuid:pk>/", views.post_update, name="post_update"),
