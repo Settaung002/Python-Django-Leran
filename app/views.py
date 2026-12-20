@@ -223,3 +223,32 @@ def comment_create(request, post_pk):
         comment.save()
         messages.success(request, "Comment Successfully!")
         return redirect("post_details", post_pk)
+
+@login_required(login_url="login")
+def change_password(request):
+    if request.method == "GET":
+        return render (request, "change_password.html")
+    if request.method == "POST":
+        current_password = request.POST.get("current_password")
+        new_password = request.POST.get("new_password")
+        confirm_password = request.POST.get("confirm_password")
+
+        user = User.objects.get(id=request.user.id)
+        if not user.check_password(current_password):
+            messages.error(request, "Current password id incorrect")
+            return redirect("change_password")
+            
+        if new_password == current_password:
+            messages.warning(request, "New password and current password are should not be same")
+            return redirect("change_password")
+
+        if new_password != confirm_password:
+            messages.warning(request, "Password does not match")
+            return redirect("change_password")
+
+        user.set_password(new_password)
+        user.save()
+        messages.success(request,"Password was changed")
+        return redirect('home')
+     
+    

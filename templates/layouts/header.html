@@ -24,6 +24,9 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'logout' %}">Logout</a>
                 </li>
+                 <li class="nav-item">
+                    <a class="nav-link" href="{% url 'change_password' %}">Change password</a>
+                </li>
                 {% endif %}
             </ul>
             <form class="d-flex" action="{% url 'home' %}" method="GET">
